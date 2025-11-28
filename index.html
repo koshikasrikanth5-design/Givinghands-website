@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giving Hands - Share Items, Change Lives</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #223;
+    background: linear-gradient(to bottom, #a8e6a3, #4CAF50);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+/* Header */
+header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: #3e8e41;
+    color: white;
+    padding: 14px 0;
+    z-index: 1000;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+}
+nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1.5rem;
+}
+.logo { font-weight: 700; font-size: 1.25rem; display:flex; align-items:center; gap:.5rem; }
+.nav-links { list-style: none; display: flex; gap: 1.2rem; }
+.nav-links a { color: white; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { opacity: 0.85; }
+
+/* Hero */
+.hero {
+    margin-top:72px;
+    padding: 4.5rem 1.5rem;
+    color:white;
+    text-align: center;
+    background: url('https://images.unsplash.com/photo-1602940839085-5c92aa2b10d7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhfDE3fHxkb25hdGlvbnxlbnwwfHx8fDE2OTk5ODQxNzU&ixlib=rb-4.0.3&q=80&w=1080') no-repeat center/cover;
+}
+.hero h1 { font-size: 2.6rem; margin-bottom: 0.6rem; }
+.hero p { font-size: 1.1rem; margin-bottom: 1.6rem; background: rgba(0,0,0,0.5); display: inline-block; padding: 0.5rem 1rem; border-radius: 8px; }
+.cta-buttons { display:flex; gap:.8rem; justify-content:center; flex-wrap:wrap; }
+.btn {
+    display:inline-block; padding:.92rem 1.9rem; border-radius:999px; text-decoration:none; font-weight:700; cursor:pointer; border:0;
+    transition:all .25s ease;
+}
+.btn-primary { background:white; color:#3e8e41; }
+.btn-primary:hover { transform:translateY(-4px); box-shadow:0 10px 30px rgba(59,87,209,0.12); }
+.btn-secondary { background:transparent; color:white; border:2px solid white; }
+.btn-secondary:hover { background:white; color:#3e8e41; }
+
+/* Sections */
+.section { padding: 4rem 1.25rem; max-width: 1200px; margin: 0 auto; }
+.section-title { text-align: center; font-size: 2.1rem; margin-bottom: 2rem; color: #223; }
+
+/* Features */
+.feature-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.25rem; }
+.feature-card {
+    background:white; padding:1.6rem; border-radius:12px; box-shadow:0 8px 20px rgba(34,50,80,0.06); text-align:center;
+    transition: transform .28s ease, box-shadow .28s ease;
+}
+.feature-card:hover { transform:translateY(-8px); box-shadow:0 18px 44px rgba(34,50,80,0.08); }
+.feature-card img { width:100%; height:150px; object-fit:cover; border-radius:8px; margin-bottom:1rem; }
+
+/* How it works */
+.how-it-works { background: rgba(255,255,255,0.85); border-radius:12px; }
+.steps { display:grid; gap:1rem; max-width:1000px; margin:0 auto; }
+.step {
+    display:flex; gap:1rem; align-items:center; background:white; padding:1rem 1.4rem; border-radius:12px;
+    box-shadow:0 8px 20px rgba(34,50,80,0.05);
+}
+.step-number { font-size:1.8rem; color:#4CAF50; font-weight:800; min-width:64px; text-align:center; }
+.step img { width:80px; height:80px; border-radius:12px; object-fit:cover; }
+
+/* Contact */
+.contact { max-width:820px; margin:2rem auto; }
+.contact-form { background:white; padding:1.6rem; border-radius:12px; box-shadow:0 14px 40px rgba(34,50,80,0.07); }
+.form-group { margin-bottom:1rem; }
+label { display:block; margin-bottom:.4rem; font-weight:650; color:#222; }
+input, select, textarea {
+    width:100%; padding:.72rem; border-radius:8px; border:1.8px solid #e5e8f0; font-size:1rem;
+}
+input:focus, textarea:focus, select:focus { outline:none; border-color:#4CAF50; box-shadow:0 6px 18px rgba(76,175,80,0.08); }
+textarea { min-height:120px; resize:vertical; }
+.success-message { display:none; background:#28a745; color:white; padding:.9rem; border-radius:8px; margin-bottom:1rem; text-align:center; }
+.success-message.show { display:block; }
+
+/* Footer */
+footer { text-align:center; padding:1.25rem; background:#3e8e41; color: white; margin-top:2.5rem; }
+
+/* Responsive */
+@media (max-width:800px) {
+    .hero h1 { font-size:1.7rem; }
+    .nav-links { display:none; }
+}
+</style>
+</head>
+<body>
+<header>
+<nav>
+    <div class="logo">🤝 Giving Hands</div>
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#contact">Get Started</a></li>
+    </ul>
+</nav>
+</header>
+
+<section id="home" class="hero">
+    <h1>Share What You Have — Help Someone In Need</h1>
+    <p>Giving Hands connects local donors and people in need, making donations simple, safe and impactful.</p>
+    <div class="cta-buttons">
+        <a class="btn btn-primary" href="#contact">Donate Items</a>
+        <a class="btn btn-secondary" href="#contact">Request Items</a>
+    </div>
+</section>
+
+<section id="features" class="section features">
+<h2 class="section-title">Why Choose Giving Hands?</h2>
+<div class="feature-grid">
+    <div class="feature-card">
+        <img src="https://images.unsplash.com/photo-1573495628361-7c5e51425a3f?auto=format&fit=crop&w=400&q=80" alt="Donating clothes">
+        <h3>Easy Donations</h3>
+        <p>List unused items quickly so recipients know what to expect.</p>
+    </div>
+    <div class="feature-card">
+        <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=400&q=80" alt="Helping hands">
+        <h3>Direct Impact</h3>
+        <p>Connect directly with recipients — keep donations local and meaningful.</p>
+    </div>
+    <div class="feature-card">
+        <img src="https://images.unsplash.com/photo-1583337130417-1b268c0f4a8f?auto=format&fit=crop&w=400&q=80" alt="Community support">
+        <h3>Community Focus</h3>
+        <p>Reduce waste and support neighbours by keeping items in the local community.</p>
+    </div>
+    <div class="feature-card">
+        <img src="https://images.unsplash.com/photo-1612831455543-5eab7c35c59d?auto=format&fit=crop&w=400&q=80" alt="Safe exchange">
+        <h3>Safe & Simple</h3>
+        <p>We provide safety guidance and clear communication channels for exchanges.</p>
+    </div>
+</div>
+</section>
+
+<section id="how-it-works" class="section how-it-works">
+<h2 class="section-title">How It Works</h2>
+<div class="steps">
+    <div class="step">
+        <div class="step-number">1</div>
+        <img src="https://images.unsplash.com/photo-1602762630110-d8d91ef877c8?auto=format&fit=crop&w=80&q=80" alt="Sign Up">
+        <div>
+            <h3>Sign Up</h3>
+            <p>Create a free profile as a donor, recipient or volunteer.</p>
+        </div>
+    </div>
+    <div class="step">
+        <div class="step-number">2</div>
+        <img src="https://images.unsplash.com/photo-1585155771840-233a7b4d2217?auto=format&fit=crop&w=80&q=80" alt="List items">
+        <div>
+            <h3>List or Request</h3>
+            <p>Donors post items. Recipients make requests quickly.</p>
+        </div>
+    </div>
+    <div class="step">
+        <div class="step-number">3</div>
+        <img src="https://images.unsplash.com/photo-1585155771840-233a7b4d2217?auto=format&fit=crop&w=80&q=80" alt="Connect">
+        <div>
+            <h3>Connect</h3>
+            <p>Coordinate pickup or delivery and complete the exchange safely.</p>
+        </div>
+    </div>
+</div>
+</section>
+
+<section id="contact" class="section contact">
+<h2 class="section-title">Get Started with Giving Hands</h2>
+<div class="contact-form">
+<div id="successMessage" class="success-message">Thank you — Giving Hands will contact you soon!</div>
+<form id="contactForm">
+<div class="form-group">
+<label for="name">Full Name *</label>
+<input type="text" id="name" name="name" placeholder="Your full name" required>
+</div>
+<div class="form-group">
+<label for="email">Email *</label>
+<input type="email" id="email" name="email" placeholder="you@example.com" required>
+</div>
+<div class="form-group">
+<label for="phone">Phone (optional)</label>
+<input type="tel" id="phone" name="phone" placeholder="+353 8X XXX XXXX">
+</div>
+<div class="form-group">
+<label for="type">I want to *</label>
+<select id="type" name="type" required>
+<option value="">Select…</option>
+<option value="donate">Donate items</option>
+<option value="request">Request items</option>
+<option value="volunteer">Volunteer</option>
+<option value="partner">Partner with us</option>
+</select>
+</div>
+<div class="form-group">
+<label for="message">Tell us more</label>
+<textarea id="message" name="message" placeholder="Describe items or needs…" rows="5"></textarea>
+</div>
+<button type="submit" class="btn btn-primary" style="width:100%;">Submit</button>
+</form>
+</div>
+</section>
+
+<footer>
+<p>&copy; <span id="year">2025</span> Giving Hands. All rights reserved.</p>
+</footer>
+
+<script>
+// Footer year
+document.getElementById('year').textContent = new Date().getFullYear();
+// Form submission
+const form = document.getElementById('contactForm');
+const success = document.getElementById('successMessage');
+form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const type = document.getElementById('type').value;
+    if(!name || !email || !type){ alert('Please fill required fields'); return;}
+    success.classList.add('show');
+    form.reset();
+    setTimeout(()=> success.classList.remove('show'), 4200);
+});
+</script>
+</body>
+</html>
